@@ -33,6 +33,8 @@ function displayPokemon(pokemon) {
     if(!pokemonContainer) return;
 
     const types = pokemon.types.map(t => t.type.name).join(", ");
+    const abilities = pokemon.abilities.map(a => a.ability.name).join(", ");
+
     pokemonContainer.innerHTML = `
         <div class="pokemon-card">
             <img src="${pokemon.sprites.front_default}" alt="${pokemon.name}">
@@ -40,6 +42,7 @@ function displayPokemon(pokemon) {
             <p><strong>Altura:</strong> ${pokemon.height / 10} m</p>
             <p><strong>Peso:</strong> ${pokemon.weight / 10} kg</p>
             <p><strong>Tipo:</strong> ${types}</p>
+            <p><strong>Habilidades:</strong> ${abilities}</p>
         </div>
     `;
 }
