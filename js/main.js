@@ -1,6 +1,16 @@
 const searchForm = document.getElementById("search-form");
 const pokemonContainer = document.getElementById("pokemon-container");
 
+const clearBtn = document.getElementById("clear-btn");
+
+if(clearBtn) {
+    clearBtn.addEventListener("click", () => {
+        const input = document.getElementById("pokemon-name");
+        if(pokemonContainer) pokemonContainer.innerHTML = "";
+        input.value = "";
+    });
+}
+
 if(searchForm){
     searchForm.addEventListener("submit", (e) => {
         e.preventDefault();
@@ -49,4 +59,52 @@ function displayPokemon(pokemon) {
 
 function capitalize(str) {
     return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
+const randomBtn = document.getElementById("random-btn");
+const randomContainer = document.getElementById("random-container");
+
+if(randomBtn){
+    randomBtn.addEventListener("click", () => {
+        const randomId = Math.floor(Math.random() * 1010) + 1;
+        fetchPokemon(randomId, true);
+    });
+}
+
+async function fetchPokemon(identifier, isRandom = false) {
+    const container = isRandom ? randomContainer : pokemonContainer;
+    if(!container) return;
+    container.innerHTML = "<p>Carregando...</p>";
+
+    try {
+        const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${identifier}`);
+        if(!response.ok){
+            container.innerHTML = "<p>Pokémon não encontrado.</p>";
+            return;
+        }
+        const data = await response.json();
+        displayPokemon(data, isRandom);
+    } catch (error) {
+        container.innerHTML = "<p>Erro ao buscar Pokémon.</p>";
+        console.error(error);
+    }
+}
+
+function displayPokemon(pokemon, isRandom = false) {
+    const container = isRandom ? randomContainer : pokemonContainer;
+    if(!container) return;
+
+    const types = pokemon.types.map(t => t.type.name).join(", ");
+    const abilities = pokemon.abilities.map(a => a.ability.name).join(", ");
+
+    container.innerHTML = `
+        <div class="pokemon-card">
+            <img src="${pokemon.sprites.front_default}" alt="${pokemon.name}">
+            <h3>${capitalize(pokemon.name)}</h3>
+            <p><strong>Altura:</strong> ${pokemon.height / 10} m</p>
+            <p><strong>Peso:</strong> ${pokemon.weight / 10} kg</p>
+            <p><strong>Tipo:</strong> ${types}</p>
+            <p><strong>Habilidades:</strong> ${abilities}</p>
+        </div>
+    `;
 }
