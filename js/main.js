@@ -108,3 +108,32 @@ function displayPokemon(pokemon, isRandom = false) {
         </div>
     `;
 }
+
+const favoriteForm = document.getElementById("favorite-form");
+const favPokemonInput = document.getElementById("fav-pokemon");
+const formResponse = document.getElementById("form-response");
+
+favoriteForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const pokemonName = favPokemonInput.value.trim();
+
+    if (!pokemonName) return;
+
+    fetch("https://jsonplaceholder.typicode.com/posts", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name: pokemonName })
+    })
+    .then(response => response.json())
+    .then(data => {
+        formResponse.textContent = `Pokémon ${pokemonName} enviado com sucesso!`;
+        favPokemonInput.value = "";
+    })
+    .catch(err => {
+        formResponse.style.color = "red";
+        formResponse.textContent = "Erro ao enviar Pokémon.";
+        console.error(err);
+    });
+});

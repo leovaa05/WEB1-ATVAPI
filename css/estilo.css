@@ -51,6 +51,20 @@ main {
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
+main h2 {
+    font-family: 'Press Start 2P', cursive;
+    color: #2a75bb;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+main p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
 form {
     display: flex;
     justify-content: center;
