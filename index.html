@@ -17,7 +17,14 @@
         </nav>
     </header>
     <main id="main-content">
-        <p>Página inicial - Buscar Pokémon</p>
+        <section class="search-section">
+            <h2>Buscar Pokémon</h2>
+            <form id="search-form">
+                <input type="text" id="pokemon-name" placeholder="Digite o nome do Pokémon" required>
+                <button type="submit">Buscar</button>
+            </form>
+        </section>
+        <section id="pokemon-container" class="pokemon-container"></section>
     </main>
 
     <script src="js/main.js"></script>

@@ -1,0 +1,49 @@
+const searchForm = document.getElementById("search-form");
+const pokemonContainer = document.getElementById("pokemon-container");
+
+if(searchForm){
+    searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const pokemonName = document.getElementById("pokemon-name").value.trim().toLowerCase();
+        if(pokemonName){
+            fetchPokemon(pokemonName);
+        }
+    });
+}
+
+async function fetchPokemon(name) {
+    if(!pokemonContainer) return;
+    pokemonContainer.innerHTML = "<p>Carregando...</p>";
+
+    try {
+        const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
+        if(!response.ok){
+            pokemonContainer.innerHTML = "<p>Pokémon não encontrado.</p>";
+            return;
+        }
+        const data = await response.json();
+        displayPokemon(data);
+    } catch (error) {
+        pokemonContainer.innerHTML = "<p>Erro ao buscar Pokémon.</p>";
+        console.error(error);
+    }
+}
+
+function displayPokemon(pokemon) {
+    if(!pokemonContainer) return;
+
+    const types = pokemon.types.map(t => t.type.name).join(", ");
+    pokemonContainer.innerHTML = `
+        <div class="pokemon-card">
+            <img src="${pokemon.sprites.front_default}" alt="${pokemon.name}">
+            <h3>${capitalize(pokemon.name)}</h3>
+            <p><strong>Altura:</strong> ${pokemon.height / 10} m</p>
+            <p><strong>Peso:</strong> ${pokemon.weight / 10} kg</p>
+            <p><strong>Tipo:</strong> ${types}</p>
+        </div>
+    `;
+}
+
+function capitalize(str) {
+    return str.charAt(0).toUpperCase() + str.slice(1);
+}
